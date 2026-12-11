@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <path id="hexagon" d="M 30 0 15 26 -15 26 -30 0 -15 -26 15 -26 Z"/>
+  </defs>
+  <g fill="#fff">
+    <use href="#hexagon" transform="translate(35 66) scale(2.65)" opacity=".14"/>
+    <use href="#hexagon" transform="translate(112 209) scale(1.7)" opacity=".16"/>
+    <use href="#hexagon" transform="translate(175 105) scale(.75)" opacity=".18"/>
+    <use href="#hexagon" transform="translate(234 30) scale(1.45)" opacity=".12"/>
+    <use href="#hexagon" transform="translate(267 241) scale(2.25)" opacity=".12"/>
+    <use href="#hexagon" transform="translate(358 178) scale(.63)" opacity=".17"/>
+    <use href="#hexagon" transform="translate(447 43) scale(1.55)" opacity=".12"/>
+    <use href="#hexagon" transform="translate(480 240) scale(2.5)" opacity=".14"/>
+    <use href="#hexagon" transform="translate(557 102) scale(.8)" opacity=".17"/>
+    <use href="#hexagon" transform="translate(629 196) scale(1.6)" opacity=".12"/>
+    <use href="#hexagon" transform="translate(709 39) scale(2.3)" opacity=".14"/>
+    <use href="#hexagon" transform="translate(765 248) scale(.7)" opacity=".17"/>
+    <use href="#hexagon" transform="translate(825 133) scale(1.5)" opacity=".15"/>
+    <use href="#hexagon" transform="translate(938 210) scale(2.75)" opacity=".13"/>
+    <use href="#hexagon" transform="translate(915 36) scale(.85)" opacity=".18"/>
+  </g>
+</svg>

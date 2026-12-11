@@ -1,0 +1,15 @@
+body {
+    background-color: #E3E7F6;
+    margin: 0;
+    padding: 0;
+}
+
+@media (width <= 42rem) {
+    body {
+        --mobile-navbar-toggle-size: clamp(7.2rem, 25.6vw, 10.8rem);
+    }
+
+    body :is(.header-content, .about-me, .projects-page, .professional-credentials-section, .resume, .contacts-curve, .error-page) {
+        padding-block-start: calc(var(--mobile-navbar-toggle-size) + 0.5rem);
+    }
+}

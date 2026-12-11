@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="239"
+   height="239"
+   viewBox="0 0 239 239"
+   fill="none"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="star_pattern_1.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="2.1882845"
+     inkscape:cx="119.27151"
+     inkscape:cy="119.5"
+     inkscape:window-width="1362"
+     inkscape:window-height="734"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <path
+     d="M238.382 216.473C238.382 224.018 227.833 225.779 225.383 218.643C223.502 213.167 216.021 212.513 213.218 217.579L203.709 234.766C200.484 240.597 191.706 239.049 190.669 232.467L187.725 213.774C186.781 207.781 179.18 205.744 175.366 210.462L163.469 225.179C159.28 230.36 150.905 227.312 151.027 220.65L151.373 201.729C151.484 195.664 144.353 192.338 139.777 196.322L125.506 208.749C120.48 213.125 112.762 208.668 114.039 202.129L117.665 183.556C118.827 177.601 112.382 173.088 107.184 176.217L90.9716 185.977C85.2629 189.414 78.4353 183.685 80.8284 177.466L87.6248 159.805C89.8036 154.143 84.2397 148.579 78.5778 150.758L60.9165 157.554C54.6978 159.947 48.9688 153.119 52.4053 147.411L62.1653 131.198C65.2942 126 60.781 119.555 54.8268 120.717L36.2537 124.344C29.7139 125.621 25.2575 117.902 29.6332 112.877L42.0602 98.605C46.0441 94.0298 42.7187 86.8985 36.6531 87.0094L17.7324 87.3554C11.0703 87.4773 8.02188 79.1019 13.2037 74.9129L27.9202 63.016C32.6381 59.2021 30.6015 51.6016 24.6088 50.6576L5.91548 47.7128C-0.666611 46.676 -2.21431 37.8985 3.6162 34.6729L20.8033 25.1647C25.8699 22.3618 25.2153 14.8804 19.739 12.9998C12.6036 10.5496 14.3645 0 21.9089 0H238.383L238.382 216.473Z"
+     fill="white"
+     fill-opacity="0.3"
+     id="path1"
+     style="fill:#ffffff;fill-opacity:1" />
+</svg>
