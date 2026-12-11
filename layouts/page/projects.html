@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ partial "page-metadata.html" (dict "page" .) }}
+        <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48 64x64 128x128 256x256" type="image/x-icon">
+        <link rel="apple-touch-icon" href="{{ "apple-touch-icon.webp" | relURL }}" sizes="180x180">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ "global.css" | relURL }}" />
+        <script src="{{ "Components/Common/navbar.js" | relURL }}" defer></script>
+        <script src="{{ "Components/Common/footer.js" | relURL }}" defer></script>
+        {{ $page := "projects" }}
+        <style>
+         .projects-page {
+             box-sizing: border-box;
+             width: min(100%, 85rem);
+             margin-inline: auto;
+             padding: clamp(6rem, 12vw, 10rem) clamp(1rem, 3vw, 2rem) 0;
+             color: #20212a;
+             font: 1rem/1.6 "Inter", sans-serif;
+         }
+
+         .projects-title {
+             padding-inline: clamp(0rem, 6vw, 5rem);
+             margin-bottom: clamp(2rem, 6vw, 4rem);
+         }
+
+         .projects-title h2 {
+             font-family: "Epilogue", sans-serif;
+             font-weight: 400;
+             font-size: clamp(3rem, 8vw, 6rem);
+             line-height: 1.05;
+             letter-spacing: -0.05em;
+             margin: 0 0 clamp(1.5rem, 5vw, 3rem);
+         }
+
+         .projects-title h2 > span {
+             color: #0040e0;
+         }
+
+         .projects-description {
+             max-width: 50rem;
+             margin: 0;
+             color: #42475c;
+         }
+
+         .projects {
+             display: grid;
+             gap: clamp(2.5rem, 9vw, 7rem);
+             width: min(100%, 60rem);
+             margin-inline: auto;
+         }
+
+         .project-item img {
+             display: block;
+             width: 100%;
+             height: auto;
+         }
+
+         .project-item > a {
+             display: block;
+             color: inherit;
+             text-decoration: none;
+         }
+
+         .project-item > a:hover h3,
+         .project-item > a:focus-visible h3 {
+             text-decoration: underline;
+         }
+
+         .project-item h3 {
+             margin: 0.65rem 0;
+             font: 700 clamp(1.35rem, 3vw, 2rem)/1.2 "Epilogue", sans-serif;
+         }
+
+         .project-item p {
+             max-width: 37rem;
+             margin: 0;
+             color: #42475c;
+         }
+
+         .cta-section {
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             width: 100%;
+             margin: clamp(3rem, 9vw, 7rem) 0 1.5rem;
+         }
+
+         .cta {
+             display: flex;
+             position: relative;
+             overflow: hidden;
+             background-color: #0040E0;
+             width: 100%;
+             border-radius: 3em;
+         }
+
+         .cta-text {
+             position: relative;
+             display: flex;
+             width: 100%;
+             flex-wrap: wrap;
+             justify-content: space-between;
+             align-items: center;
+             gap: 1rem 2rem;
+             padding: clamp(1.5rem, 7vw, 5rem);
+         }
+
+         .cta-text > h4 {
+             font-family: "Inter", sans-serif;
+             color: white;
+             font-size: clamp(1.65rem, 5vw, 4rem);
+             line-height: 1.1;
+             max-width: 13ch;
+             margin: 0;
+         }
+
+         .cta-text > a {
+             font-family: "Inter", sans-serif;
+             color: white;
+             font-size: 1rem;
+             padding: 0.4rem 0.8rem;
+             border: 1px solid white;
+             height: fit-content;
+             border-radius: 9999px;
+             text-decoration: none;
+             text-align: center;
+         }
+
+         .half-circles {
+             position: absolute;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             pointer-events: none;
+         }
+
+         .half-circles > img {
+             position: absolute;
+             width: min(25%, 239px);
+             height: auto;
+         }
+
+         .half-circles > img:first-of-type {
+             right: 0;
+             top: 0;
+         }
+
+         .half-circles > img:last-of-type {
+             bottom: 0;
+             left: 0;
+         }
+         @media (width <= 42rem) {
+             .cta {
+                 border-radius: 1.5rem;
+             }
+
+             .cta-text {
+                 flex-direction: column;
+                 align-items: start;
+             }
+         }
+
+        </style>
+    </head>
+    <body>
+        {{ $logo := resources.Get "Logos/my-logo.svg" }}
+        <nav-bar logo-url="{{ $logo.RelPermalink }}"></nav-bar>
+        <main class="projects-page">
+            <div class="projects-title">
+                <h2 id="selected-works">Selected<br>Works<span>.</span></h2>
+                <p class="projects-description">An exploration of digital systems where structure meets functionality. Each project is developed with an emphasis on scalable architecture, maintainable code, and intuitive user experiences.</p>
+            </div>
+            <section class="projects" aria-labelledby="selected-works">
+                {{ range .Params.projects }}
+                    <article class="project-item">
+                        <a href="{{ .url }}">
+                            <img src="{{ .image | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}">
+                            <h3>{{ .title }}</h3>
+                            <p>{{ .description }}</p>
+                        </a>
+                    </article>
+                {{ end }}
+            </section>
+            <section class="cta-section">
+                <div class="cta">
+                    <div class="half-circles">
+                        {{ $design1 := resources.Get "Patterns/Projects_Page_Patterns/half_circle_pattern_1.svg" }}
+                        {{ $design2 := resources.Get "Patterns/Projects_Page_Patterns/half_circle_pattern_2.svg" }}
+                        <img src="{{ $design1.RelPermalink }}" alt="half_circle_pattern" onerror="this.style.display = 'none';" />
+                        <img src="{{ $design2.RelPermalink }}" alt="half_circle_pattern" onerror="this.style.display = 'none';" />
+                    </div>
+                    <div class="cta-text">
+                        <h4>Ready to build your vision?</h4>
+                        <a href="{{ relref . "/contacts" }}">Start a conversation</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <site-footer page-name="{{ $page }}"></site-footer>
+    </body>
+</html>

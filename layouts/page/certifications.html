@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ partial "page-metadata.html" (dict "page" .) }}
+        <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48 64x64 128x128 256x256" type="image/x-icon">
+        <link rel="apple-touch-icon" href="{{ "apple-touch-icon.webp" | relURL }}" sizes="180x180">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ "global.css" | relURL }}" />
+        <script src="{{ "Components/Common/navbar.js" | relURL }}" defer></script>
+        <script src="{{ "Components/Common/footer.js" | relURL }}" defer></script>
+        {{ $page := "certifications" }}
+        {{ $star1 := resources.Get "Patterns/Certifications_Page/star_pattern_1.svg" }}
+        {{ $star2 := resources.Get "Patterns/Certifications_Page/star_pattern_2.svg" }}
+        <style>
+         .professional-credentials-section {
+             padding: clamp(6rem, 14vw, 11rem) clamp(1rem, 4vw, 3rem) 0;
+         }
+
+         .professional-credentials-section > h2 {
+             font-family: "Epilogue", serif;
+             font-weight: normal;
+             font-size: clamp(2.25rem, 6vw, 4rem);
+             margin: 0.2em 0;
+         }
+
+         .professional-credentials-section > h2 > span {
+             color: blue;
+         }
+
+         .credentials-description {
+             max-width: 45rem;
+             margin-inline-start: clamp(0rem, 6vw, 6rem);
+             margin-top: 1em;
+             display: flex;
+             flex-direction: row;
+         }
+
+         .side-bar {
+             flex: 0 0 clamp(0.35rem, 1vw, 1rem);
+             margin-inline-end: clamp(0.75rem, 3vw, 2rem);
+             height: 5em;
+             background-color: blue;
+         }
+
+         .description {
+             display: flex;
+             justify-content: center;
+             align-items: center;
+         }
+
+         .description > p {
+             font-family: "Inter", sans-serif;
+             font-weight: normal;
+             font-size: 1em;
+         }
+
+         .certifications-section {
+             display: grid;
+             grid-template-columns: auto minmax(0, 1fr);
+             align-items: start;
+             gap: clamp(1.5rem, 4vw, 4rem);
+             max-width: 86rem;
+             margin: 2rem auto 0;
+             padding-inline: clamp(1rem, 4vw, 3rem);
+         }
+
+         .focus-areas > h3 {
+             font-family: "Epilogue", serif;
+             font-weight: normal;
+             font-size: 1.3em;
+             color: blue;
+         }
+
+         .tags-area {
+             display: flex;
+             flex-direction: column;
+             gap: 0.5rem;
+         }
+
+         .tags {
+             background-color: #F6F3F2;
+             width: fit-content;
+         }
+
+         .tags > p {
+             font-family: "Inter", sans-serif;
+             font-weight: bold;
+             font-size: 1em;
+             padding: 0.5em 0.7em;
+             margin: 0;
+         }
+
+         .certificates {
+             display: flex;
+             flex-direction: column;
+             min-width: 0;
+             background-color: white;
+             padding: 1em;
+         }
+
+         .certificates > h4 {
+             text-align: center;
+             font-family: "Instrument Sans", serif;
+             font-weight: 900;
+             font-size: 1.5em;
+             margin: 1.2em 0 0.3em 0;
+         }
+
+         .certificates > h6 {
+             font-family: "Instrument Sans", serif;
+             font-weight: 600;
+             font-size: 1.2em;
+             margin: 1em 0 1em 0;
+         }
+
+         .certificates > p {
+             font-family: "Inter", serif;
+             line-height: 1.55;
+         }
+
+         .certificates > img {
+             box-sizing: border-box;
+             width: 100%;
+             height: auto;
+             border: 1px solid black;
+         }
+
+         .certifications-bento-box {
+             display: grid;
+             grid-template-columns: repeat(2, minmax(0, 1fr));
+             gap: clamp(1rem, 3vw, 3rem);
+         }
+
+         .cta-section {
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             margin-top: 3em;
+             width: 100%;
+         }
+
+         .cta {
+             display: flex;
+             position: relative;
+             overflow: hidden;
+             width: min(calc(100% - 2rem), 70rem);
+             background-color: blue;
+             border-radius: 5px;
+         }
+
+         .cta-patterns {
+             position: absolute;
+             opacity: 0.5;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             pointer-events: none;
+         }
+
+         .cta-patterns > img {
+             position: absolute;
+         }
+
+         .cta-patterns > img:first-of-type {
+             top: 0;
+             right: 0;
+         }
+
+         .cta-patterns > img:last-of-type {
+             bottom: 0;
+             left: 0;
+         }
+
+         .cta-text {
+             position: relative;
+             box-sizing: border-box;
+             width: 100%;
+             display: flex;
+             flex-direction: column;
+             justify-content: center;
+             align-items: center;
+             gap: 1.25rem;
+             padding: clamp(2rem, 6vw, 5rem) 1rem;
+             text-align: center;
+         }
+
+         .cta-text > h3 {
+             font-family: "Instrument Sans", serif;
+             font-weight: 600;
+             font-size: clamp(1.5rem, 4vw, 2.5rem);
+             color: white;
+             margin: 0;
+         }
+
+         .cta-text > a {
+             display: inline-block;
+             padding: 0.2em 0.6em;
+             text-decoration: none;
+             font-family: "Instrument Sans", serif;
+             font-weight: 400;
+             font-size: clamp(1rem, 2.5vw, 1.6rem);
+             color: white;
+             border: 4px solid white;
+             border-radius: 9999px;
+         }
+         @media (width <= 64rem) {
+             .certifications-section {
+                 grid-template-columns: minmax(0, 1fr);
+             }
+
+             .tags-area {
+                 flex-direction: row;
+                 flex-wrap: wrap;
+             }
+         }
+
+         @media (width <= 42rem) {
+             .certifications-bento-box {
+                 grid-template-columns: minmax(0, 1fr);
+             }
+         }
+
+        </style>
+    </head>
+    <body>
+        {{ $logo := resources.Get "Logos/my-logo.svg" }}
+        <nav-bar logo-url="{{ $logo.RelPermalink }}"></nav-bar>
+        <section>
+            <div class="professional-credentials-section">
+                <h2>Professional</h2>
+                <h2><span>Credentials</span></h2>
+                <div class="credentials-description">
+                    <div class="side-bar"></div>
+                    <div class="description">
+                        <p>My technical expertise is built upon a foundation of formal training and specialized licenses designed for modern challenges. Each credential reflects a persistent drive to evolve alongside the industry, rather than simply keeping pace with it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="certifications-section">
+                <div class="focus-areas">
+                    <h3>FOCUS AREAS</h3>
+                    <div class="tags-area">
+                        <div class="tags"><p>Responsive Design</p></div>
+                        <div class="tags"><p>Front-End Dev</p></div>
+                        <div class="tags"><p>WordPress</p></div>
+                        <div class="tags"><p>Wix & Webflow</p></div>
+                        <div class="tags"><p>React</p></div>
+                        <div class="tags"><p>Angular</p></div>
+                        <div class="tags"><p>UI/UX</p></div>
+                        <div class="tags"><p>Web Perfomance</p></div>
+                        <div class="tags"><p>SPA Development</p></div>
+                        <div class="tags"><p>API Integration</p></div>
+                        <div class="tags"><p>Accessibility</p></div>
+                    </div>
+                </div>
+                <div class="certifcations-div">
+                    <div class="certifications-bento-box">
+                        <div class="certificates">
+                            {{ $image1 := resources.Get "certificates/Web_Design_for_Beginners_E-Certificate.webp" }}
+                            <img src="{{ $image1.RelPermalink }}" alt="Web Design for Beginners E-Certificate from University of Moratuwa" />
+                            <h4>Web Design for Beginners</h4>
+                            <h6>Open UOM</h6>
+                            <p>Acquired a solid foundation in modern web architecture and design principles. This certification covered the essentials of HTML5 and CSS3, focusing on creating responsive, user-friendly layouts. I gained practical experience in structuring web content, styling interfaces, and understanding the core fundamentals of UI/UX design to build functional and visually appealing websites.</p>
+                        </div>
+                        <div class="certificates">
+                            {{ $image2 := resources.Get "certificates/Python_for_Beginners_E-Certificate.webp" }}
+                            <img src="{{ $image2.RelPermalink }}" alt="Python for Beginners E-Certificate given by University of Moratuwa" />
+                            <h4>Python for Beginners</h4>
+                            <h6>Open UOM</h6>
+                            <p>Developed a strong grasp of core programming concepts using Python. This course focused on algorithmic thinking and problem-solving through hands-on coding. Key areas of expertise include data structures (lists, dictionaries, tuples), control flow, and modular programming. This certification validates my ability to write clean, efficient code and automate basic tasks using one of the world's most versatile languages.</p>
+                        </div>
+                        <div class="certificates">
+                            {{ $image3 := resources.Get "certificates/freeCodeCamp_javascript_and_algorithms.webp" }}
+                            <img src="{{ $image3.RelPermalink }}" alt="JavaScript and Algorithms certificate given by freeCodeCamp" />
+                            <h4>JavaScript and Algorithms</h4>
+                            <h6>freeCodeCamp</h6>
+                            <p>Demonstrated proficiency in crafting fluid, accessible, and mobile-first web interfaces. This certification involved mastering HTML5 and CSS3, including advanced layout techniques like Flexbox and CSS Grid. The curriculum culminated in building five responsive projects, ensuring a deep understanding of media queries and cross-browser compatibility.</p>
+                        </div>
+                        <div class="certificates">
+                            {{ $image4 := resources.Get "certificates/freeCodeCamp_responsive_web_design.webp" }}
+                            <img src="{{ $image4.RelPermalink }}" alt="Responsive Web Design certificate given by freeCodeCamp" />
+                            <h4>Responsive Web Design</h4>
+                            <h6>freeCodeCamp</h6>
+                            <p>Validated core programming logic through an intensive curriculum focused on ES6 syntax, Object-Oriented Programming (OOP), and Functional Programming. Developed a strong grasp of complex data structures and algorithmic problem-solving by completing a series of technical challenges, including building a Roman Numeral Converter and a Caesar’s Cipher decoder.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="cta-section">
+                <div class="cta">
+                    <div class="cta-patterns">
+                        {{ $pattern1 := resources.Get "Patterns/Certifications_Page/star_pattern_1.svg" }}
+                        <img src="{{ $pattern1.RelPermalink }}" alt="pattern1" onerror="this.style.display = 'none';" />
+                        {{ $pattern2 := resources.Get "Patterns/Certifications_Page/star_pattern_2.svg" }}
+                        <img src="{{ $pattern2.RelPermalink }}" alt="pattern2" onerror="this.style.display = 'none';" />
+                    </div>
+                    <div class="cta-text">
+                        <h3>Let's Build Something, Extrodinary !</h3>
+                        <a href="{{ relref . "/contacts" }}">Let's Talk</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <site-footer page-name="{{ $page }}"></site-footer>
+    </body>
+</html>

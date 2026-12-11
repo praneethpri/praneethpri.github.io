@@ -1,0 +1,21 @@
+{{- $page := .page -}}
+<meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{- if .notFound }}
+        <title>Page Not Found | {{ $page.Site.Title }}</title>
+        <meta name="robots" content="noindex">
+        {{- else }}
+        {{- $title := $page.Site.Title }}
+        {{- if not $page.IsHome }}
+            {{- $title = printf "%s | %s" $page.Title $page.Site.Title }}
+        {{- end }}
+        <title>{{ $title }}</title>
+        <meta name="description" content="{{ $page.Description }}">
+        <meta name="author" content="Praneeth Priyankara">
+        <link rel="canonical" href="{{ $page.Permalink }}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ $page.Site.Title }}">
+        <meta property="og:title" content="{{ $title }}">
+        <meta property="og:description" content="{{ $page.Description }}">
+        <meta property="og:url" content="{{ $page.Permalink }}">
+        {{- end -}}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ partial "page-metadata.html" (dict "page" .) }}
+        <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48 64x64 128x128 256x256" type="image/x-icon">
+        <link rel="apple-touch-icon" href="{{ "apple-touch-icon.webp" | relURL }}" sizes="180x180">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet">
+        {{ $pattern := resources.Get "contacts/header-pattern.svg" }}
+        <link rel="stylesheet" href="{{ "global.css" | relURL }}">
+        <script src="{{ "Components/Common/navbar.js" | relURL }}" defer></script>
+        <script src="{{ "Components/Common/footer.js" | relURL }}" defer></script>
+        <style>
+         .contacts {
+             font-family: "Inter", sans-serif;
+         }
+
+         .contacts-hero {
+             --circle-size: clamp(9.625rem, 32.725vw, 23.1rem);
+             position: relative;
+             overflow: hidden;
+             padding-bottom: calc(var(--circle-size) / 2);
+         }
+
+         .contacts-curve {
+             box-sizing: border-box;
+             display: grid;
+             place-items: center;
+             width: 120%;
+             min-height: clamp(13rem, 72svh, 85vw);
+             margin-left: -10%;
+             padding-block: clamp(5.25rem, 14vw, 10rem) calc(var(--circle-size) / 2 + 1rem);
+             border-radius: 0 0 50% 50% / 0 0 100% 100%;
+             background: #8CBAED url('{{ $pattern.RelPermalink }}') repeat;
+         }
+
+         .contacts-heading {
+             width: min(68%, 70rem);
+             margin: 0;
+             color: #17418e;
+             font-family: "Epilogue", sans-serif;
+             font-size: clamp(1.5rem, 5.5vw, 5rem);
+             font-style: italic;
+             font-weight: 700;
+             line-height: 1.15;
+             text-align: center;
+             text-wrap: balance;
+         }
+
+         .contact-circle {
+             box-sizing: border-box;
+             display: grid;
+             place-items: center;
+             width: calc(var(--circle-size) * 0.83755);
+             aspect-ratio: 1;
+             border-radius: 50%;
+             background: rgb(50 46 186 / 75%);
+         }
+
+         .contact-circle--outer {
+             position: absolute;
+             bottom: 0;
+             left: 50%;
+             width: var(--circle-size);
+             transform: translateX(-50%);
+             background: rgb(89 110 251 / 75%);
+         }
+
+         .contact-circle--inner {
+             width: calc(var(--circle-size) * 0.6751);
+             background: #fff;
+             overflow: hidden;
+         }
+
+         .contact-circle--inner img {
+             display: block;
+             width: 100%;
+             height: 100%;
+             object-fit: cover;
+         }
+
+         .contact-list {
+             display: grid;
+             gap: 1.25rem;
+             width: min(calc(100% - 1.5rem), 48rem);
+             margin: clamp(2rem, 6vw, 4rem) auto;
+             padding: 0;
+             list-style: none;
+         }
+
+         .contact-pill {
+             display: flex;
+             align-items: center;
+             gap: clamp(0.625rem, 4vw, 2rem);
+             padding: clamp(0.625rem, 1.5vw, 0.875rem) clamp(1.25rem, 5vw, 2rem);
+             border-radius: 999px;
+             box-shadow:
+                 inset 0 3px 4px rgb(255 255 255 / 28%),
+                 inset 0 -4px 6px rgb(0 0 0 / 30%),
+                 0 3px 5px rgb(20 43 102 / 18%);
+             color: #fff;
+             font-family: "Epilogue", sans-serif;
+             font-size: clamp(1rem, 2.5vw, 1.375rem);
+             font-weight: 600;
+             text-decoration: none;
+         }
+
+         .contact-pill--email { background-color: #b72b24; }
+         .contact-pill--web { background-color: #17418e; }
+         .contact-pill--linkedin { background-color: #0077b5; }
+         .contact-pill--github { background-color: #24292f; }
+
+         .contact-pill:hover {
+             filter: brightness(0.9);
+         }
+
+         .contact-pill:focus-visible {
+             outline: 2px solid #142b66;
+             outline-offset: 4px;
+         }
+
+         .contact-pill img {
+             flex: none;
+             object-fit: contain;
+             width: clamp(2rem, 6vw, 2.5rem);
+             height: auto;
+         }
+        </style>
+    </head>
+    <body>
+        {{ $logo := resources.Get "contacts/logo.svg" }}
+        {{ $headshot := (resources.Get "contacts/cv-headshot-cropped.webp").Resize "480x webp" }}
+        <nav-bar logo-url="{{ $logo.RelPermalink }}" page-name="contacts"></nav-bar>
+        <main class="contacts">
+            <div class="contacts-hero">
+                <div class="contacts-curve">
+                    <h2 class="contacts-heading">Let's build something, Together!</h2>
+                </div>
+                <div class="contact-circle contact-circle--outer">
+                    <div class="contact-circle">
+                        <div class="contact-circle contact-circle--inner">
+                            <img src="{{ $headshot.RelPermalink }}" width="{{ $headshot.Width }}" height="{{ $headshot.Height }}" alt="Praneeth Priyankara">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{ $links := slice
+                (dict "icon" "email" "label" "Connect by email" "url" "mailto:ndppriyankara@gmail.com")
+                (dict "icon" "web" "label" "Visit my website" "url" "https://praneethpriyankara.dev")
+                (dict "icon" "linkedin" "label" "Connect on LinkedIn" "url" "https://www.linkedin.com/in/praneeth-priyankara-4b9994277")
+                (dict "icon" "github" "label" "Explore my GitHub" "url" "https://github.com/praneethpri")
+            }}
+            <ul class="contact-list" aria-label="Contact links">
+                {{ range $links }}
+                    {{ $icon := resources.Get (printf "contacts/%s.svg" .icon) }}
+                    <li>
+                        <a class="contact-pill contact-pill--{{ .icon }}" href="{{ .url }}" target="_blank" rel="noopener">
+                            <img src="{{ $icon.RelPermalink }}" width="32" height="32" alt="">
+                            {{ .label }}
+                        </a>
+                    </li>
+                {{ end }}
+            </ul>
+            {{ .Content }}
+        </main>
+        <site-footer page-name="contacts"></site-footer>
+    </body>
+</html>

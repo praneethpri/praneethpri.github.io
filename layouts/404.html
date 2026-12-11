@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ partial "page-metadata.html" (dict "page" . "notFound" true) }}
+        <link rel="icon" href="{{ "favicon.ico" | relURL }}" type="image/x-icon">
+        <link rel="apple-touch-icon" href="{{ "apple-touch-icon.webp" | relURL }}" sizes="180x180">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&amp;family=IBM+Plex+Sans:wght@400&amp;family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ "global.css" | relURL }}">
+        <script src="{{ "Components/Common/navbar.js" | relURL }}" defer></script>
+        <script src="{{ "Components/Common/footer.js" | relURL }}" defer></script>
+        <style>
+         .error-page {
+             box-sizing: border-box;
+             display: grid;
+             place-items: center;
+             min-height: 75svh;
+             padding: clamp(6rem, 14vw, 11rem) 1rem 3rem;
+             text-align: center;
+             font-family: "Inter", sans-serif;
+         }
+
+         .error-message {
+             display: grid;
+             grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+             align-items: center;
+             gap: clamp(1.5rem, 5vw, 4rem);
+             width: min(100%, 66rem);
+         }
+
+         .error-banner {
+             padding: clamp(1.25rem, 5vw, 3rem) 1rem;
+             border: 5px solid #2142ba;
+             border-radius: 1rem;
+             background: transparent;
+             color: #2142ba;
+         }
+
+         .error-banner h2 {
+             margin: 0;
+             color: #fff;
+             text-shadow: 0 2px 4px #142b66, 0 5px 12px rgb(20 43 102 / 55%);
+             font-family: "Inter", sans-serif;
+             font-size: clamp(2rem, 6vw, 5rem);
+             font-weight: 900;
+             line-height: 1.15;
+         }
+
+         .error-code {
+             display: block;
+             font-size: 1.75em;
+             line-height: 1;
+         }
+
+         .error-banner p {
+             margin: 0.5rem 0 0;
+             font-size: clamp(1rem, 3vw, 1.25rem);
+         }
+
+         .error-haiku {
+             margin: 0 0 1.5rem;
+             color: #142b66;
+             font-size: clamp(1rem, 3vw, 1.25rem);
+             font-weight: 700;
+             line-height: 1.8;
+         }
+
+         .error-haiku mark {
+             padding: 0.1em 0.35em;
+             background: #fff3a6;
+             color: inherit;
+             box-decoration-break: clone;
+             -webkit-box-decoration-break: clone;
+         }
+
+         .error-home {
+             display: inline-block;
+             padding: 0.65rem 1.35rem;
+             border-radius: 999px;
+             background: #2707a9;
+             color: white;
+             font-weight: 600;
+             text-decoration: none;
+         }
+
+         .error-home:hover {
+             background: #2142ba;
+         }
+
+         .error-home:focus-visible {
+             outline: 2px solid #2707a9;
+             outline-offset: 4px;
+         }
+
+         @media (width <= 48rem) {
+             .error-message {
+                 grid-template-columns: minmax(0, 1fr);
+                 width: min(100%, 30rem);
+             }
+         }
+        </style>
+    </head>
+    <body>
+        {{ $logo := resources.Get "Logos/my-logo.svg" }}
+        <nav-bar logo-url="{{ $logo.RelPermalink }}" page-name="404"></nav-bar>
+        <main class="error-page">
+            <div class="error-message">
+                <div class="error-banner">
+                    <h2><span class="error-code">404</span> Error</h2>
+                    <p>Page not found</p>
+                </div>
+                <div>
+                    <p class="error-haiku">
+                        <mark>Lost paths fade from sight</mark><br>
+                        <mark>New paths wait where you began</mark><br>
+                        <mark>Wander home and see</mark>
+                    </p>
+                    <a class="error-home" href="{{ site.Home.RelPermalink }}">Back to the homepage</a>
+                </div>
+            </div>
+        </main>
+        <site-footer page-name="404"></site-footer>
+    </body>
+</html>

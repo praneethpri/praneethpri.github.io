@@ -1,0 +1,10 @@
+# Hugo build output and generated resources
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/hugo_stats.json
+
+# Local Hugo and frontend caches
+/.cache/
+/.hugo_cache/
+/node_modules/

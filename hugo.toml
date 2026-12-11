@@ -1,0 +1,8 @@
+baseURL = 'https://praneethpriyankara.dev/'
+locale = 'en-us'
+title = 'Praneeth Priyankara Portfolio'
+disableKinds = ['taxonomy', 'term']
+
+[params.currentFocus]
+title = 'Learning Angular'
+description = 'Building small apps to practice Angular components, routing, and forms.'

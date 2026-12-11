@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {{ partial "page-metadata.html" (dict "page" .) }}
+        <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48 64x64 128x128 256x256" type="image/x-icon">
+        <link rel="apple-touch-icon" href="{{ "apple-touch-icon.webp" | relURL }}" sizes="180x180">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ "global.css" | relURL }}" />
+        <script src="{{ "Components/Common/navbar.js" | relURL }}" defer></script>
+        <script src="{{ "Components/Common/footer.js" | relURL }}" defer></script>
+        {{ $ctaPattern := resources.Get "Patterns/Resume_Page_Patterns/hexagon_pattern.svg" }}
+        {{ $downloadPattern := resources.Get "Patterns/Resume_Page_Patterns/scalene_triangle_pattern.svg" }}
+        <style>
+         .resume {
+             --blue: #1744d4;
+             --paper: #f8f7f7;
+             box-sizing: border-box;
+             width: min(100%, 82rem);
+             margin-inline: auto;
+             padding: clamp(6rem, 13vw, 11rem) clamp(1rem, 3vw, 2.5rem) 1rem;
+             color: #20212a;
+             font: 1rem/1.55 "Inter", sans-serif;
+         }
+
+         .resume h2, .resume h3, .resume h4 {
+             font-family: "Epilogue", sans-serif;
+             line-height: 1.2;
+         }
+
+         .resume-title {
+             margin: 0 0 2rem clamp(0rem, 3vw, 3rem);
+         }
+
+         .resume-title h2 {
+             margin: 0;
+             font-size: clamp(2.5rem, 8vw, 6rem);
+             font-weight: 400;
+             letter-spacing: -0.05em;
+         }
+
+         .resume-title h2 span {
+             display: block;
+             color: var(--blue);
+         }
+
+         .resume-description {
+             max-width: 38rem;
+             margin: 1.5rem 0 0 clamp(0rem, 13vw, 15rem);
+             border-inline-start: 0.45rem solid #579fe9;
+             padding-inline-start: 1rem;
+             color: #42475c;
+         }
+
+         .resume-grid, .resume-column, .resume-main-details {
+             display: grid;
+             gap: clamp(0.75rem, 2vw, 1.5rem);
+         }
+
+         .resume-grid {
+             grid-template-columns: minmax(0, 2.08fr) minmax(0, 1fr);
+             align-items: start;
+         }
+
+         .resume-card {
+             min-width: 0;
+             padding: clamp(1rem, 3vw, 2rem);
+             border-radius: 0.35rem;
+             background: var(--paper);
+             overflow-wrap: anywhere;
+         }
+
+         .resume-card h3 {
+             margin: 0 0 1rem;
+             font-size: clamp(1.15rem, 2.3vw, 1.6rem);
+         }
+
+         .resume-card p {
+             margin: 0.35rem 0 0;
+         }
+
+         .resume-name {
+             margin: 0;
+             text-align: center;
+             font-size: clamp(1.45rem, 3.7vw, 2.65rem);
+             font-weight: 400;
+         }
+
+         .resume-card .resume-role {
+             margin-bottom: 1.75rem;
+             text-align: center;
+             font-weight: 750;
+         }
+
+         .resume-section-title {
+             display: flex;
+             align-items: center;
+             gap: 0.5rem;
+         }
+
+         .resume-section-title img {
+             flex: none;
+             object-fit: contain;
+         }
+
+         .resume-milestones, .resume-skills, .resume-languages {
+             display: grid;
+             gap: 1rem;
+             margin: 0;
+             padding: 0;
+             list-style: none;
+         }
+
+         .resume-milestones li {
+             display: flex;
+             justify-content: space-between;
+             align-items: baseline;
+             flex-wrap: wrap;
+             gap: 0.25rem 1rem;
+         }
+
+         .resume-certifications, .resume-education {
+             padding-block: clamp(1.25rem, 3vw, 2.75rem);
+             line-height: 1.7;
+         }
+
+         .resume-certifications h3, .resume-education h3 {
+             margin-bottom: 1.25rem;
+         }
+
+         .resume-milestones {
+             row-gap: 1.25rem;
+         }
+
+         .resume-education p + p {
+             margin-top: 0.65rem;
+         }
+
+         .milestone-date {
+             color: var(--blue);
+             font-size: 0.875rem;
+         }
+
+         .resume-portrait {
+             display: block;
+             width: 100%;
+             height: auto;
+             aspect-ratio: 3 / 4;
+             object-fit: cover;
+             object-position: center top;
+             border-radius: 0.35rem;
+         }
+
+         .resume-competencies {
+             background: var(--blue);
+             color: white;
+         }
+
+         .skill-label, .resume-languages li {
+             display: flex;
+             justify-content: space-between;
+             gap: 0.5rem;
+         }
+
+         .resume-competencies progress {
+             display: block;
+             width: 100%;
+             height: 0.25rem;
+             margin-top: 0.4rem;
+             appearance: none;
+             border: none;
+             border-radius: 1rem;
+             background: #ffffff45;
+             color: white;
+             overflow: hidden;
+         }
+
+         .resume-competencies progress::-webkit-progress-bar {
+             background: #ffffff45;
+         }
+
+         .resume-competencies progress::-webkit-progress-value {
+             background: white;
+         }
+
+         .resume-competencies progress::-moz-progress-bar {
+             background: white;
+         }
+
+         .resume-language-card {
+             background: #eee;
+         }
+
+         .resume-languages strong {
+             color: var(--blue);
+         }
+
+         .resume-toolkit, .resume-download, .resume-cta {
+             grid-column: 1 / -1;
+         }
+
+         .toolkit-groups {
+             display: grid;
+             grid-template-columns: repeat(2, minmax(0, 1fr));
+             gap: 1rem 2rem;
+         }
+
+         .toolkit-groups h4 {
+             margin: 0 0 0.35rem;
+             font-size: 1rem;
+         }
+
+         .toolkit-groups ul {
+             display: flex;
+             flex-wrap: wrap;
+             gap: 0.4rem;
+             margin: 0;
+             padding: 0;
+             list-style: none;
+         }
+
+         .toolkit-groups li {
+             padding: 0.12rem 0.55rem;
+             border-radius: 0.2rem;
+             background: #e0e5ff;
+             color: #203778;
+             font-size: 0.875rem;
+         }
+
+         .resume-download, .resume-cta {
+             padding: clamp(1.5rem, 5vw, 3.5rem);
+             border-radius: 0.35rem;
+             text-align: center;
+             color: white;
+         }
+
+         .resume-download {
+             background: #087c33 url('{{ $downloadPattern.RelPermalink }}') center / cover no-repeat;
+         }
+
+         .resume-cta {
+             background: #2142ba url('{{ $ctaPattern.RelPermalink }}') center / cover no-repeat;
+         }
+
+         .resume-download h3, .resume-cta h3 {
+             margin: 0 auto 1.25rem;
+             max-width: 45rem;
+             font-size: clamp(1.3rem, 4vw, 2.5rem);
+         }
+
+         .download-links {
+             display: flex;
+             flex-wrap: wrap;
+             justify-content: center;
+             gap: 0.75rem;
+         }
+
+         .download-links a {
+             padding: 0.65rem 1.25rem;
+             border: 1px solid white;
+             border-radius: 0.6rem;
+             background: white;
+             color: #087038;
+             font-weight: 700;
+             text-decoration: none;
+         }
+
+         .download-links a + a {
+             background: transparent;
+             color: white;
+         }
+
+         .resume-cta a {
+             display: inline-block;
+             padding: 0.55rem 1.25rem;
+             border: 1px solid currentColor;
+             border-radius: 999px;
+             color: white;
+             font-weight: 700;
+             text-decoration: none;
+         }
+
+         @media (width >= 60rem) {
+             .resume-column {
+                 grid-row: span 3;
+                 grid-template-rows: subgrid;
+                 align-self: stretch;
+             }
+
+             .resume-main-details {
+                 grid-row: span 2;
+                 grid-template-rows: auto 1fr;
+             }
+
+             .resume-certifications {
+                 display: flex;
+                 flex-direction: column;
+             }
+
+             .resume-milestones {
+                 flex: 1;
+                 align-content: space-between;
+             }
+         }
+
+         @media (width < 60rem) {
+             .resume-grid {
+                 grid-template-columns: minmax(0, 1fr);
+             }
+
+             .resume-portrait {
+                 max-width: 22rem;
+                 margin-inline: auto;
+             }
+         }
+
+         @media (max-width: 28rem) {
+             .resume-description {
+                 margin-inline-start: 0;
+             }
+
+             .toolkit-groups {
+                 grid-template-columns: minmax(0, 1fr);
+             }
+         }
+        </style>
+    </head>
+    <body>
+        {{ $logo := resources.Get "Logos/my-logo.svg" }}
+        {{ $portrait := (resources.Get "contacts/cv-headshot-cropped.webp").Resize "560x webp" }}
+        {{ $about := site.GetPage "/about" }}
+        <nav-bar logo-url="{{ $logo.RelPermalink }}" page-name="resume"></nav-bar>
+        <main class="resume">
+            <header class="resume-title">
+                <h2>Curriculum <span>Vitae</span></h2>
+                <p class="resume-description">My technical expertise is built on formal training, practical web development, and a commitment to learning as the industry evolves.</p>
+            </header>
+            <div class="resume-grid">
+                <div class="resume-column">
+                    <div class="resume-main-details">
+                        <section class="resume-card resume-profile" aria-label="About me">
+                            <h2 class="resume-name">Praneeth Priyankara</h2>
+                            <p class="resume-role">Web Developer / Designer</p>
+                            <h3 class="resume-section-title">
+                                {{ $aboutIcon := resources.Get "Icons/about_me_icon.svg" }}
+                                <img src="{{ $aboutIcon.RelPermalink }}" width="20" height="20" alt="">
+                                About Me
+                            </h3>
+                            <p>{{ .Params.summary }}</p>
+                        </section>
+                        <section class="resume-card resume-certifications">
+                            <h3 class="resume-section-title">
+                                {{ $milestonesIcon := resources.Get "Icons/milestones_icon.svg" }}
+                                <img src="{{ $milestonesIcon.RelPermalink }}" width="20" height="20" alt="">
+                                Milestones
+                            </h3>
+                            <ul class="resume-milestones">
+                                {{ range $about.Params.milestones }}
+                                    <li>
+                                        <div><strong>{{ .title }}</strong><p>{{ .issuer }}</p></div>
+                                        <span class="milestone-date">{{ .date }}</span>
+                                    </li>
+                                {{ end }}
+                            </ul>
+                        </section>
+                    </div>
+                    <section class="resume-card resume-education">
+                        <h3 class="resume-section-title">
+                            {{ $educationIcon := resources.Get "Icons/education_icon.svg" }}
+                            <img src="{{ $educationIcon.RelPermalink }}" width="20" height="20" alt="">
+                            Education
+                        </h3>
+                        <p><strong>Bachelor of Information Technology undergraduate</strong></p>
+                        <p>University of Colombo School of Computing</p>
+                    </section>
+                </div>
+                <div class="resume-column">
+                    <img class="resume-portrait" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Praneeth Priyankara">
+                    <section class="resume-card resume-competencies">
+                        <h3>Core Competencies</h3>
+                        <ul class="resume-skills">
+                            {{ range .Params.competencies }}
+                                <li>
+                                    <div class="skill-label"><span>{{ .name }}</span><span>{{ .level }}%</span></div>
+                                    <progress value="{{ .level }}" max="100" aria-label="{{ .name }}">{{ .level }}%</progress>
+                                </li>
+                            {{ end }}
+                        </ul>
+                    </section>
+                    <section class="resume-card resume-language-card">
+                        <h3>Languages</h3>
+                        <ul class="resume-languages">
+                            {{ range .Params.languages }}
+                                <li><span>{{ .name }}</span><strong>{{ .level }}</strong></li>
+                            {{ end }}
+                        </ul>
+                    </section>
+                </div>
+                <section class="resume-card resume-toolkit">
+                    <h3 class="resume-section-title">
+                        {{ $toolkitIcon := resources.Get "Icons/toolkit_icon.svg" }}
+                        <img src="{{ $toolkitIcon.RelPermalink }}" width="20" height="20" alt="">
+                        Toolkit
+                    </h3>
+                    <div class="toolkit-groups">
+                        {{ range .Params.toolkit }}
+                            <div>
+                                <h4>{{ .name }}</h4>
+                                <ul>
+                                    {{ range .tools }}
+                                        <li>{{ . }}</li>
+                                    {{ end }}
+                                </ul>
+                            </div>
+                        {{ end }}
+                    </div>
+                </section>
+                <section class="resume-download">
+                    <h3>Download My CV</h3>
+                    <div class="download-links">
+                        <a href="{{ "resume/praneeth-priyankara-cv.pdf" | relURL }}" download>Download CV</a>
+                        <a href="{{ "resume/praneeth-priyankara-cv-ats.pdf" | relURL }}" download>Download CV (ATS Version)</a>
+                        <a href="{{ "resume/praneeth-priyankara-cv-europass.pdf" | relURL }}" download>Download Europass CV</a>
+                    </div>
+                </section>
+                <section class="resume-cta">
+                    <h3>Let’s Curate Stunning Digital Spaces, One Pixel at a Time</h3>
+                    <a href="{{ relref . "/contacts" }}">Contact Me</a>
+                </section>
+            </div>
+        </main>
+        <site-footer page-name="resume"></site-footer>
+    </body>
+</html>
