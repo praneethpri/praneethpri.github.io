@@ -1,0 +1,30 @@
+#+TITLE: Praneeth Priyankara Portfolio
+#+AUTHOR: Praneeth Priyankara
+#+LANGUAGE: en
+#+OPTIONS: toc:nil
+
+#+ATTR_HTML: :alt Portrait of Praneeth Priyankara :width 240
+[[file:assets/home/praneeth-priyankara-headshot.webp]]
+
+* About Me
+
+I’m Praneeth Priyankara, a freelance web developer and designer and a Bachelor of Information Technology undergraduate at the University of Colombo School of Computing. I build responsive websites with clear layouts, intuitive interfaces, and interactions that help people find what they need.
+
+I work with HTML, CSS, and JavaScript, use React and Angular for interactive interfaces, and use Node.js for backend development. I also build sites with WordPress, Webflow, and Wix when clients need to manage their own content. I’m currently deepening my Angular skills by building small apps that explore components, routing, and forms.
+
+* About the Portfolio
+
+I built this site with Hugo, HTML, CSS, and JavaScript. The navigation and footer are shared Web Components. The portfolio brings together my selected projects, technical toolkit, certifications, and résumé.
+
+- [[https://praneethpriyankara.dev/][Portfolio]]
+- [[https://praneethpriyankara.dev/projects/][Selected projects]]
+- [[https://praneethpriyankara.dev/resume/][Résumé]]
+- [[https://praneethpriyankara.dev/contacts/][Get in touch]]
+
+* Run Locally
+
+With Hugo installed, run this command from the repository root and open [[http://localhost:1313/][the local preview]].
+
+#+begin_src sh
+hugo server
+#+end_src
